@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gerenciar Bebidas | Brassaria</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body data-page="produtos">
+  <header class="topo">
+    <div class="container topo-interno">
+      <div><strong>BRASSARIA INTERNACIONAL</strong><span>Painel administrativo · Projeto acadêmico</span></div>
+      <nav aria-label="Administração">
+        <a class="selecionado" href="/admin-produtos.html">Bebidas</a>
+        <a href="/admin-eventos.html">Eventos</a>
+        <a href="/">Ver loja</a>
+      </nav>
+      <form action="/logout" method="post" class="sair-form"><input type="hidden" name="_csrf" class="csrf-logout"><button type="submit" class="secundario" disabled>Sair</button></form>
+    </div>
+  </header>
+  <main class="container pagina">
+    <p class="eyebrow">GERENCIAMENTO DE CATÁLOGO</p>
+    <h1>Bebidas</h1>
+    <p>Cadastre, edite ou remova bebidas. Os preços promocionais continuam sendo calculados no serviço Java.</p>
+    <p id="mensagem" class="mensagem" role="status"></p>
+    <div class="duas-colunas">
+      <section class="painel">
+        <h2 id="titulo-form">Nova bebida</h2>
+        <form id="form-produto">
+          <input type="hidden" id="produto-id">
+          <label>Nome<input id="produto-nome" required maxlength="100" placeholder="Ex.: Lager Imperial"></label>
+          <label>Categoria<input id="produto-categoria" required maxlength="100" placeholder="Ex.: Cerveja Lager"></label>
+          <div class="campos-2">
+            <label>Preço (R$)<input id="produto-preco" type="number" min="0.01" step="0.01" required></label>
+            <label>Estoque<input id="produto-estoque" type="number" min="0" step="1" required></label>
+          </div>
+          <label>Evento associado<select id="produto-evento"><option value="">Nenhum evento específico</option></select></label>
+          <label for="produto-imagem">Fotografia da bebida (opcional)
+            <input id="produto-imagem" type="file" accept="image/png,image/jpeg">
+          </label>
+          <img id="produto-preview" class="upload-preview" alt="Prévia da fotografia selecionada" hidden>
+          <p class="nota">JPG ou PNG, até 5 MB. Sem fotografia, será exibida a imagem padrão. Ao editar, deixar vazio preserva a fotografia existente.</p>
+          <div class="acoes"><button type="submit">Salvar bebida</button><button type="button" id="cancelar-produto" class="secundario">Limpar</button></div>
+        </form>
+      </section>
+      <section class="painel listagem">
+        <h2>Bebidas cadastradas</h2>
+        <div class="rolagem"><table><thead><tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody id="lista-produtos"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

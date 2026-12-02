@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gerenciar Eventos | Brassaria</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body data-page="eventos">
+  <header class="topo">
+    <div class="container topo-interno">
+      <div><strong>BRASSARIA INTERNACIONAL</strong><span>Painel administrativo · Projeto acadêmico</span></div>
+      <nav aria-label="Administração">
+        <a href="/admin-produtos.html">Bebidas</a>
+        <a class="selecionado" href="/admin-eventos.html">Eventos</a>
+        <a href="/">Ver loja</a>
+      </nav>
+      <form action="/logout" method="post" class="sair-form"><input type="hidden" name="_csrf" class="csrf-logout"><button type="submit" class="secundario" disabled>Sair</button></form>
+    </div>
+  </header>
+  <main class="container pagina">
+    <p class="eyebrow">CALENDÁRIO DA BRASSARIA</p>
+    <h1>Eventos</h1>
+    <p>Edite datas, recorrências e regras de desconto. A API pública continuará calculando a situação de cada evento.</p>
+    <p id="mensagem" class="mensagem" role="status"></p>
+    <div class="duas-colunas">
+      <section class="painel">
+        <h2 id="titulo-form">Novo evento</h2>
+        <form id="form-evento">
+          <input type="hidden" id="evento-id">
+          <label>Nome<input id="evento-nome" required maxlength="100" placeholder="Ex.: Natal da Brassaria"></label>
+          <label>Descrição<textarea id="evento-descricao" required rows="4" maxlength="10000"></textarea></label>
+          <div class="campos-2">
+            <label>Data de início<input id="evento-inicio" type="date" required></label>
+            <label>Data de término<input id="evento-termino" type="date" required></label>
+          </div>
+          <label>Desconto (%)<input id="evento-desconto" type="number" min="0" max="100" step="0.01" value="0" required></label>
+          <label class="checagem"><input id="evento-recorrente" type="checkbox"> Repetir anualmente</label>
+          <label class="checagem"><input id="evento-geral" type="checkbox"> Desconto válido para todas as bebidas</label>
+          <label for="evento-imagem">Imagem do evento (opcional)
+            <input id="evento-imagem" type="file" accept="image/png,image/jpeg">
+          </label>
+          <img id="evento-preview" class="upload-preview" alt="Prévia da imagem selecionada" hidden>
+          <p class="nota">JPG ou PNG, até 5 MB. Se não houver foto, o carrossel usará a imagem padrão. Ao editar, deixar vazio preserva a fotografia existente.</p>
+          <div class="acoes"><button type="submit">Salvar evento</button><button type="button" id="cancelar-evento" class="secundario">Limpar</button></div>
+        </form>
+      </section>
+      <section class="painel listagem">
+        <h2>Eventos cadastrados</h2>
+        <div class="rolagem"><table><thead><tr><th>Nome</th><th>Início</th><th>Término</th><th>Desconto</th><th>Ações</th></tr></thead><tbody id="lista-eventos"></tbody></table></div>
+        <p class="nota">Eventos vinculados a bebidas não podem ser excluídos até que os produtos sejam desvinculados.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

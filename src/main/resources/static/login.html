@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administração | Brassaria Internacional</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body data-page="login">
+  <main class="login-wrapper">
+    <section class="painel login-panel">
+      <p class="eyebrow">ÁREA RESTRITA</p>
+      <h1>Brassaria Internacional</h1>
+      <p>Identificação do administrador</p>
+      <p id="mensagem" class="mensagem" role="status"></p>
+      <form id="form-login" action="/login" method="post">
+        <label>Usuário<input name="username" autocomplete="username" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <input type="hidden" name="_csrf" id="csrf-login">
+        <button id="entrar" type="submit" disabled>Entrar</button>
+      </form>
+      <a href="/">Voltar à loja</a>
+      <p class="nota">Apenas administradores autorizados podem acessar o painel. Projeto acadêmico.</p>
+    </section>
+  </main>
+</body>
+</html>

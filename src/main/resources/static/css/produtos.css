@@ -1,0 +1,64 @@
+:root{--fundo:#1b120d;--superficie:#2d2019;--superficie2:#37261c;--ouro:#d7a550;--ouroclaro:#f4d7a0;--texto:#f8ead3;--secundario:#d4bea0;--linha:#715238}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--fundo);color:var(--texto);font-family:Montserrat,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}img{max-width:100%;display:block}.limite{width:min(1200px,92%);margin-inline:auto}
+.cabecalho{background:#150d09;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:10}.cabecalho-interior{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px}.marca strong{display:block;font-family:Cinzel,Georgia,serif;color:var(--ouroclaro);font-size:clamp(1.1rem,2vw,1.65rem)}.marca small{color:var(--ouro);font-size:.8rem}.cabecalho nav{display:flex;gap:22px;align-items:center;font-weight:600;font-size:.91rem;flex-wrap:wrap}.cabecalho a:hover,.link-voltar:hover{color:var(--ouro)}.contador{background:var(--ouro);color:#261508;border-radius:15px;padding:2px 7px;font-weight:700}
+.chamada{padding:45px 0 22px;display:flex;justify-content:space-between;align-items:end;gap:24px}.chamada h1{font-family:Cinzel,Georgia,serif;color:var(--ouroclaro);margin:8px 0;font-size:clamp(1.9rem,3.7vw,3rem)}.chamada p{color:var(--secundario);max-width:680px;margin:0}.sobretitulo{font-size:.75rem;letter-spacing:.19em;color:var(--ouro);font-weight:700}.link-voltar{font-size:.86rem;white-space:nowrap}.mensagem{color:var(--secundario);padding:15px 0}
+.detalhe{display:grid;grid-template-columns:minmax(240px,420px) minmax(0,1fr);gap:35px;padding:25px;background:var(--superficie);border:1px solid var(--linha);border-radius:17px;margin:20px 0 45px;scroll-margin-top:110px}.detalhe[hidden]{display:none}.detalhe-imagem-box{overflow:hidden;border-radius:12px;background:#513522;align-self:stretch;min-height:320px}.detalhe-imagem-box img{height:100%;width:100%;object-fit:cover}.detalhe-info{align-self:center}.detalhe-info h2,.titulo-secao h2,.carrinho h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ouroclaro);font-size:clamp(2rem,3vw,2.8rem);line-height:1.1;margin:8px 0 14px}.detalhe .categoria{color:var(--ouro);font-weight:600}.descricao-padrao,.texto-secundario{color:var(--secundario)}.precos{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-top:12px}.preco-original{color:#d2b8a3;text-decoration:line-through;font-size:.95rem}.preco-atual{font-weight:700;font-size:1.65rem;color:var(--ouroclaro)}.promocao-texto{color:#f4d7a0;font-weight:600}.estoque{font-size:.85rem;color:#e8d5b5}.acoes-detalhe{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}.acoes-detalhe input{width:82px}.acoes-detalhe label{font-size:.85rem}
+.conteudo-colunas{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:28px;align-items:start;margin-bottom:65px}.titulo-secao{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:18px}.informacao-contagem{color:var(--secundario);font-size:.8rem;white-space:nowrap}.filtros{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-bottom:22px}.filtros label{display:grid;gap:7px;font-size:.82rem;color:var(--secundario)}input,select{background:#211610;border:1px solid #886346;color:var(--texto);border-radius:8px;padding:12px;min-width:0}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #eac579;outline-offset:2px}
+.grade-produtos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:17px}.cartao{border:1px solid var(--linha);border-radius:13px;background:var(--superficie);overflow:hidden;display:flex;flex-direction:column}.cartao img{width:100%;height:170px;object-fit:cover;background:#443122}.cartao-corpo{padding:15px;display:flex;flex:1;flex-direction:column;gap:8px}.cartao h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;color:var(--ouroclaro);margin:0;line-height:1.1}.cartao .categoria{margin:0;color:#d6b278;font-size:.8rem;font-weight:600}.cartao .precos{margin:3px 0 0}.cartao .preco-atual{font-size:1.2rem}.selo{display:inline-block;background:#83392c;color:#fff1db;border-radius:4px;padding:3px 7px;font-size:.75rem;width:fit-content}.cartao .estoque{margin:0}.cartao-acoes{margin-top:auto;display:flex;gap:8px;padding-top:8px;flex-wrap:wrap}
+.botao-ouro,.botao-linha{border-radius:8px;border:1px solid var(--ouro);padding:10px 12px;font-weight:700;font-size:.85rem}.botao-ouro{background:var(--ouro);color:#241409}.botao-ouro:hover:not(:disabled){background:#edbc6f}.botao-linha{background:transparent;color:var(--ouroclaro)}.botao-linha:hover:not(:disabled){background:#48311f}.botao-largo{width:100%}
+.carrinho{position:sticky;top:110px;background:var(--superficie);border:1px solid var(--linha);border-radius:13px;padding:20px;scroll-margin-top:110px}.carrinho h2{font-size:2.1rem;margin-top:0}.carrinho .texto-secundario{font-size:.82rem;margin-top:0}.itens-carrinho{display:grid;gap:12px;margin:18px 0;max-height:370px;overflow:auto}.item-carrinho{border-top:1px solid #614936;padding-top:12px;display:grid;gap:5px}.item-carrinho strong{font-size:.89rem}.item-carrinho .valor{color:var(--ouroclaro);font-size:.8rem}.controle-quantidade{display:flex;align-items:center;gap:8px}.controle-quantidade button{background:#3b291c;border:1px solid #98734a;color:#efdeb9;border-radius:5px;padding:3px 9px}.controle-quantidade .remover{margin-left:auto;font-size:.78rem}.total-carrinho{border-top:1px solid var(--linha);display:flex;justify-content:space-between;padding:16px 0}.total-carrinho strong{color:var(--ouroclaro)}.aviso{font-size:.74rem;color:#c6b6a0}.rodape{border-top:1px solid var(--linha);padding:22px 0;text-align:center;color:var(--secundario);font-size:.8rem}
+@media(max-width:880px){.conteudo-colunas{grid-template-columns:1fr}.carrinho{position:static}.detalhe{grid-template-columns:1fr 1fr}.chamada{align-items:start;flex-direction:column}}
+@media(max-width:600px){.cabecalho-interior{align-items:start;flex-direction:column;padding:15px 0}.cabecalho nav{gap:14px}.detalhe{grid-template-columns:1fr;padding:14px}.detalhe-imagem-box{min-height:auto}.detalhe-imagem-box img{max-height:340px}.filtros{grid-template-columns:1fr}.grade-produtos{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}.cartao img{height:145px}.cartao-corpo{padding:11px}.chamada{padding-top:27px}.cartao-acoes button{width:100%}}
+
+/* ===== Aviso de projeto acadêmico (finalização simulada) ===== */
+.modal-academico {
+    width: min(540px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 0;
+    border: 1px solid var(--ouro);
+    border-radius: 18px;
+    background: #271910;
+    color: var(--texto);
+    box-shadow: 0 22px 80px rgba(0, 0, 0, .65);
+}
+.modal-academico::backdrop {
+    background: rgba(10, 6, 4, .78);
+    backdrop-filter: blur(5px);
+}
+.modal-academico-conteudo {position: relative; padding: clamp(24px, 5vw, 40px);}
+.modal-selo {
+    display: inline-block;
+    color: #241409;
+    background: var(--ouro);
+    border-radius: 5px;
+    padding: 5px 11px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+.modal-academico h2 {
+    font: 700 clamp(1.75rem, 4vw, 2.55rem)/1.12 'Cormorant Garamond', Georgia, serif;
+    color: var(--ouroclaro);
+    margin: 17px 0 17px;
+}
+.modal-academico p {color: #e8d8c2; margin: 0 0 18px;}
+.modal-academico p strong {color: var(--ouroclaro);}
+.modal-acoes {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px;}
+.modal-acoes .modal-github {display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none;}
+.modal-fechar-x {
+    position: absolute;
+    top: 13px;
+    right: 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ouroclaro);
+    font-size: 2rem;
+    line-height: 1;
+    padding: 3px 8px;
+}
+.modal-fechar-x:hover {color: #fff;}
+@media (max-width: 500px) {
+    .modal-acoes {flex-direction: column;}
+    .modal-acoes > * {width: 100%;}
+}
