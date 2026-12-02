@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça as bebidas artesanais e as promoções da Brassaria Internacional.">
+    <title>Catálogo e detalhes | Brassaria Internacional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/produtos.css">
+    <script src="/js/produtos.js" defer></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="limite cabecalho-interior">
+            <a href="/" class="marca" aria-label="Brassaria Internacional - página inicial">
+                <strong>Brassaria Internacional</strong>
+                <small>Desde 1246 · Tradição em cada taça</small>
+            </a>
+            <nav aria-label="Navegação principal">
+                <a href="/">Início</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#carrinho">Meu carrinho <span id="quantidade-carrinho" class="contador">0</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="limite">
+        <div class="chamada">
+            <div>
+                <span class="sobretitulo">BRASSARIA INTERNACIONAL</span>
+                <h1>Descubra nossas bebidas</h1>
+                <p>Tradição artesanal, sabores marcantes e promoções que acompanham nossos eventos.</p>
+            </div>
+            <a class="link-voltar" href="/">← Voltar à página inicial</a>
+        </div>
+
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite">Carregando nosso catálogo...</p>
+
+        <section id="detalhe" class="detalhe" aria-labelledby="titulo-detalhe" hidden>
+            <div class="detalhe-imagem-box">
+                <img id="detalhe-imagem" src="/imagens/produto-padrao.jpg" alt="Fotografia da bebida selecionada">
+            </div>
+            <div class="detalhe-info">
+                <span class="sobretitulo">NOSSA SELEÇÃO</span>
+                <h2 id="titulo-detalhe">Bebida selecionada</h2>
+                <p id="detalhe-categoria" class="categoria"></p>
+                <p class="descricao-padrao">Uma bebida do catálogo Brassaria Internacional. Consulte o preço e a disponibilidade atualizados abaixo.</p>
+                <div id="detalhe-preco" class="precos"></div>
+                <p id="detalhe-promocao" class="promocao-texto"></p>
+                <p id="detalhe-estoque" class="estoque"></p>
+                <div class="acoes-detalhe">
+                    <label for="detalhe-quantidade">Quantidade</label>
+                    <input type="number" id="detalhe-quantidade" min="1" value="1" inputmode="numeric">
+                    <button id="adicionar-detalhe" class="botao-ouro" type="button">Adicionar ao carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="conteudo-colunas">
+            <section id="catalogo" class="catalogo" aria-labelledby="titulo-catalogo">
+                <div class="titulo-secao">
+                    <div>
+                        <span class="sobretitulo">ESCOLHA SEU SABOR</span>
+                        <h2 id="titulo-catalogo">Catálogo completo</h2>
+                    </div>
+                    <span id="contagem-produtos" class="informacao-contagem"></span>
+                </div>
+                <div class="filtros">
+                    <label class="busca">
+                        <span>Pesquisar bebida</span>
+                        <input id="busca-produtos" type="search" placeholder="Busque por nome ou categoria..." autocomplete="off">
+                    </label>
+                    <label class="filtro-categoria">
+                        <span>Categoria</span>
+                        <select id="filtro-categoria"><option value="">Todas as categorias</option></select>
+                    </label>
+                </div>
+                <div id="lista-produtos" class="grade-produtos"></div>
+                <p id="nenhum-produto" class="mensagem" hidden>Nenhuma bebida corresponde à sua pesquisa.</p>
+            </section>
+
+            <aside id="carrinho" class="carrinho" aria-labelledby="titulo-carrinho">
+                <h2 id="titulo-carrinho">Meu carrinho</h2>
+                <p class="texto-secundario">Escolha suas bebidas e simule uma compra.</p>
+                <div id="itens-carrinho" class="itens-carrinho"></div>
+                <div class="total-carrinho"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+                <button id="finalizar-compra" class="botao-ouro botao-largo" type="button">Finalizar a compra</button>
+                <p class="aviso">Carrinho demonstrativo: nenhum pedido, pagamento ou reserva de estoque será realizado.</p>
+            </aside>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="limite">
+            <p>Brassaria Internacional · Desde 1246</p>
+            <p>Projeto acadêmico fictício. Venda de bebidas alcoólicas proibida para menores de 18 anos.</p>
+        </div>
+    </footer>
+
+    <!-- Aviso acadêmico exibido ao clicar em "Finalizar a compra" -->
+    <dialog id="aviso-academico" class="modal-academico"
+            aria-labelledby="titulo-aviso-academico"
+            aria-describedby="descricao-aviso-academico">
+        <div class="modal-academico-conteudo">
+            <button type="button" id="fechar-aviso-x" class="modal-fechar-x"
+                    aria-label="Fechar aviso">&times;</button>
+            <span class="modal-selo">PROJETO ACADÊMICO</span>
+            <h2 id="titulo-aviso-academico">Obrigado por visitar a Brassaria Internacional!</h2>
+            <p id="descricao-aviso-academico">
+                Esta loja é fictícia e foi desenvolvida exclusivamente como
+                um projeto de faculdade para demonstrar conhecimentos de programação.
+                <strong>Não realizamos vendas, pagamentos ou entregas reais.</strong>
+            </p>
+            <p>
+                Você também gosta de programação? Conheça meus projetos e códigos
+                públicos no GitHub!
+            </p>
+            <div class="modal-acoes">
+                <a href="https://github.com/TheAlexACG"
+                   class="botao-ouro modal-github"
+                   target="_blank" rel="noopener noreferrer">
+                    Conhecer meu GitHub
+                </a>
+                <button type="button" id="fechar-aviso" class="botao-linha">
+                    Continuar explorando
+                </button>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brassaria Internacional</title>
+
+	<!-- Fontes da Brassaria Internacional -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+	      rel="stylesheet">
+	
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #1b120d;
+            color: #f8ead3;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(20, 12, 8, 0.95);
+            border-bottom: 1px solid #b8863b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            color: #f4d29a;
+        }
+
+        .logo span {
+            font-size: 0.95rem;
+            color: #d8b57a;
+            display: block;
+            margin-top: 4px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #f8ead3;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6a44c;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 85vh;
+            background:
+                linear-gradient(rgba(20, 11, 7, 0.65), rgba(20, 11, 7, 0.75)),
+                url("imagens/hero-brassaria.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff2dc;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 28px;
+            color: #f0ddbf;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #c58c2b, #e0b35a);
+            color: #2a180d;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 2.2rem;
+            color: #f4d29a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 45px;
+            color: #d9c2a0;
+            font-size: 1rem;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #241710;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            color: #f4d29a;
+        }
+
+        .about-text p {
+            margin-bottom: 14px;
+            color: #f0dfc7;
+        }
+
+        .about-image img {
+            border-radius: 14px;
+            border: 2px solid #b8863b;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        }
+
+        /* DIFERENCIAIS */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #2b1b13;
+            padding: 28px 20px;
+            border-radius: 14px;
+            border: 1px solid #8f6a36;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+        }
+
+        .feature-card h4 {
+            color: #f4d29a;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #e7d4b7;
+            font-size: 0.95rem;
+        }
+
+        /* CATÁLOGO */
+        .catalog {
+            background: #20140f;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #3a261c, #2b1b14);
+            border: 1px solid #b8863b;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #4a2d1d;
+        }
+
+        .product-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: #fff0d6;
+            margin-bottom: 10px;
+        }
+
+        .product-category {
+            color: #d9b67a;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: #ffd27d;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .product-stock {
+            color: #e8d8bd;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+        .product-button {
+            display: inline-block;
+            background: #c58c2b;
+            color: #25160e;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .product-button:hover {
+            background: #e0b35a;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #3b2418, #24150f);
+            text-align: center;
+            border-top: 1px solid #8f6a36;
+            border-bottom: 1px solid #8f6a36;
+        }
+
+        .cta h3 {
+            font-size: 2rem;
+            color: #f4d29a;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #f1dfc4;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #140d09;
+            padding: 30px 0;
+            text-align: center;
+            color: #cbb08a;
+        }
+
+        footer p {
+            margin: 6px 0;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                min-height: 70vh;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+		
+		/* ==================================
+		   TIPOGRAFIA - BRASSARIA INTERNACIONAL
+		   ================================== */
+
+		/* Textos gerais do site */
+		body {
+		    font-family: 'Montserrat', Arial, sans-serif;
+		}
+
+		/* Nome da loja no cabeçalho */
+		.logo h1 {
+		    font-family: 'Cinzel', Georgia, serif;
+		    font-size: clamp(1.3rem, 2.2vw, 2rem);
+		    font-weight: 700;
+		    letter-spacing: 0.02em;
+		    line-height: 1.3;
+		    color: #f4d29a;
+		}
+
+		/* Frase principal do banner */
+		.hero h2 {
+		    font-family: 'Cinzel', Georgia, serif;
+		    font-size: clamp(2rem, 4vw, 3.2rem);
+		    font-weight: 600;
+		    line-height: 1.3;
+		    letter-spacing: 0.02em;
+		}
+
+		/* Títulos das seções */
+		.section-title,
+		.about-text h3,
+		.cta h3 {
+		    font-family: 'Cormorant Garamond', Georgia, serif;
+		    font-size: 2.8rem;
+		    font-weight: 700;
+		    line-height: 1.2;
+		    color: #f4d29a;
+		}
+
+		/* Nome das bebidas no catálogo */
+		.product-info h3 {
+		    font-family: 'Cormorant Garamond', Georgia, serif;
+		    font-size: 2rem;
+		    font-weight: 700;
+		    color: #fff0d6;
+		}
+
+		/* Menus e botões */
+		nav a,
+		.btn,
+		.product-button {
+		    font-family: 'Montserrat', Arial, sans-serif;
+		    font-weight: 600;
+		    letter-spacing: 0.02em;
+		}
+
+		/* Destaque dos preços */
+		.product-price {
+		    font-family: 'Montserrat', Arial, sans-serif;
+		    font-size: 1.4rem;
+		    font-weight: 700;
+		}
+
+		/* Ajuste para celulares */
+		@media (max-width: 600px) {
+		    .section-title,
+		    .about-text h3,
+		    .cta h3 {
+		        font-size: 2.2rem;
+		    }
+		}
+		
+		
+		/* ===== CARROSSEL DE EVENTOS ===== */
+
+		.eventos-carrossel {
+		    padding: 0;
+		    background: #1b120d;
+		}
+
+		/*Controla o tamanho do Banner de Eventos*/
+		.evento-banner {
+		    position: relative;
+		    min-height: 760px;
+		    display: flex;
+		    align-items: center;
+		    overflow: hidden;
+		    background:
+		        linear-gradient(
+		            90deg,
+		            rgba(18, 10, 6, 0.95),
+		            rgba(18, 10, 6, 0.30)
+		        ),
+		        url("/imagens/hero-brassaria.jpg")
+		        center / cover no-repeat;
+		    background-size: cover;
+			background-position: center center;
+			background-repeat: no-repeat;
+		}
+
+		/*Controla o espaçamento interno do Banner*/
+		.evento-conteudo {
+		    padding: 110px 65px;
+		    position: relative;
+		    z-index: 2;
+		    max-width: 760px;
+		}
+
+		.evento-status {
+		    display: inline-block;
+		    background: #c69a51;
+		    color: #24170e;
+		    padding: 8px 16px;
+		    margin-bottom: 20px;
+		    border-radius: 5px;
+		    font-size: 0.8rem;
+		    font-weight: bold;
+		    text-transform: uppercase;
+		}
+
+		.evento-conteudo h2 {
+		    font-family: 'Cinzel', Georgia, serif;
+		    font-size: clamp(2rem, 4vw, 3.5rem);
+		    color: #f4d29a;
+		    max-width: 750px;
+		    margin-bottom: 20px;
+		    line-height: 1.25;
+		}
+
+		.evento-conteudo p {
+		    color: #f5e4cc;
+		    max-width: 600px;
+		    font-size: 1.1rem;
+		    margin-bottom: 20px;
+		}
+
+		.evento-data {
+		    color: #e9bb69 !important;
+		    font-weight: bold;
+		}
+
+		.evento-anterior,
+		.evento-proximo {
+		    position: absolute;
+		    top: 50%;
+		    transform: translateY(-50%);
+		    background: rgba(20, 12, 8, 0.75);
+		    color: #f4d29a;
+		    border: 1px solid #b8863b;
+		    border-radius: 50%;
+		    width: 46px;
+		    height: 46px;
+		    cursor: pointer;
+		    font-size: 1.4rem;
+		    z-index: 2;
+		}
+
+		.evento-anterior {
+		    left: 12px;
+		}
+
+		.evento-proximo {
+		    right: 12px;
+		}
+
+		.evento-anterior:hover,
+		.evento-proximo:hover {
+		    background: #b8863b;
+		    color: #1b120d;
+		}
+
+		.evento-indicadores {
+		    display: flex;
+		    justify-content: center;
+		    gap: 12px;
+		    padding: 15px;
+		}
+
+		.evento-ponto {
+		    width: 12px;
+		    height: 12px;
+		    border: none;
+		    border-radius: 50%;
+		    background: #715039;
+		    cursor: pointer;
+		}
+
+		.evento-ponto.ativo {
+		    background: #e8b96c;
+		}
+
+		.evento-anterior:focus-visible,
+		.evento-proximo:focus-visible,
+		.evento-ponto:focus-visible {
+		    outline: 3px solid #fff0ce;
+		    outline-offset: 3px;
+		}
+
+		/* Ajustes para celulares */
+
+		@media (max-width: 700px) {
+		    .evento-banner {
+		        min-height: 500px;
+		    }
+
+		    .evento-conteudo {
+		        padding: 70px 30px 110px;
+		    }
+
+		    .evento-anterior,
+		    .evento-proximo {
+		        top: auto;
+		        bottom: 15px;
+		        transform: none;
+		    }
+
+		    .evento-anterior {
+		        left: 25px;
+		    }
+
+		    .evento-proximo {
+		        right: 25px;
+		    }
+		}
+
+		/* ===== ANIMAÇÃO DO CONTEÚDO DO EVENTO ===== */
+
+		.evento-conteudo.animando-saida-esquerda {
+		    animation: sairEsquerda 0.45s ease forwards;
+		}
+
+		.evento-conteudo.animando-entrada-direita {
+		    animation: entrarDireita 0.45s ease forwards;
+		}
+
+		.evento-conteudo.animando-saida-direita {
+		    animation: sairDireita 0.45s ease forwards;
+		}
+
+		.evento-conteudo.animando-entrada-esquerda {
+		    animation: entrarEsquerda 0.45s ease forwards;
+		}
+
+		@keyframes sairEsquerda {
+		    from {
+		        opacity: 1;
+		        transform: translateX(0);
+		    }
+		    to {
+		        opacity: 0;
+		        transform: translateX(-60px);
+		    }
+		}
+
+		@keyframes entrarDireita {
+		    from {
+		        opacity: 0;
+		        transform: translateX(60px);
+		    }
+		    to {
+		        opacity: 1;
+		        transform: translateX(0);
+		    }
+		}
+
+		@keyframes sairDireita {
+		    from {
+		        opacity: 1;
+		        transform: translateX(0);
+		    }
+		    to {
+		        opacity: 0;
+		        transform: translateX(60px);
+		    }
+		}
+
+		@keyframes entrarEsquerda {
+		    from {
+		        opacity: 0;
+		        transform: translateX(-60px);
+		    }
+		    to {
+		        opacity: 1;
+		        transform: translateX(0);
+		    }
+		}
+		
+		
+		/* ===== POSICIONAMENTO DOS TEXTOS ===== */
+
+		.evento-banner .evento-conteudo {
+
+		    position: relative;
+		    z-index: 2;
+
+		    /* Largura da área dos textos */
+		    width: 530px;
+		    max-width: calc(100% - 150px);
+
+		    /* Posicionamento à esquerda */
+		    margin-left: clamp(80px, 8vw, 155px);
+		    margin-right: 0;
+
+		    padding: 55px 0;
+		    text-align: left;
+		}
+
+		/* Ajuste dos títulos */
+
+		.evento-banner .evento-conteudo h2 {
+		    max-width: 100%;
+
+		    font-size: clamp(2rem, 3.2vw, 3.3rem);
+		    line-height: 1.2;
+		}
+
+		/* Ajustes para celulares */
+
+		@media (max-width: 700px) {
+
+		    .evento-banner .evento-conteudo {
+		        margin-left: 65px;
+		        margin-right: 0;
+
+		        width: calc(100% - 125px);
+		        max-width: none;
+
+		        padding: 60px 0;
+		    }
+
+		    .evento-banner .evento-conteudo h2 {
+		        font-size: 1.8rem;
+		    }
+		}
+		
+		
+		/* ===== FUNDO ANIMADO DOS EVENTOS ===== */
+
+		.evento-banner {
+		    position: relative;
+		    overflow: hidden;
+
+		    min-height: 760px;
+		    display: flex;
+		    align-items: center;
+
+		    background-color: #1b120d;
+		    isolation: isolate;
+		}
+
+		/* Camadas de imagem */
+
+		.evento-imagem {
+		    position: absolute;
+		    inset: 0;
+
+		    z-index: 0;
+
+		    background-size: cover;
+		    background-position: center;
+		    background-repeat: no-repeat;
+
+		    opacity: 0;
+
+		    transform: translateX(3%) scale(1.02);
+
+		    transition:
+		        opacity 0.9s ease-in-out,
+		        transform 1.1s ease-in-out;
+		}
+
+		/* Imagem exibida */
+
+		.evento-imagem.ativa {
+		    opacity: 1;
+		    transform: translateX(0) scale(1.02);
+		}
+
+		/* Imagem que está saindo */
+
+		.evento-imagem.saindo {
+		    opacity: 0;
+		    transform: translateX(-3%) scale(1.02);
+		}
+
+		/* Escurecimento sobre as imagens */
+
+		.evento-banner::after {
+		    content: "";
+
+		    position: absolute;
+		    inset: 0;
+
+		    z-index: 1;
+		    pointer-events: none;
+
+		    background: linear-gradient(
+		        90deg,
+		        rgba(18, 10, 6, 0.94) 0%,
+		        rgba(18, 10, 6, 0.75) 30%,
+		        rgba(18, 10, 6, 0.20) 68%,
+		        rgba(18, 10, 6, 0.02) 100%
+		    );
+		}
+
+		/* Textos acima das imagens */
+
+		.evento-banner .evento-conteudo {
+		    z-index: 2;
+		}
+
+		/* Setas acima de todos os elementos */
+
+		.evento-banner .evento-anterior,
+		.evento-banner .evento-proximo {
+		    z-index: 3;
+		}
+
+		/* Acessibilidade */
+
+		@media (prefers-reduced-motion: reduce) {
+		    .evento-imagem {
+		        transition: none;
+		        transform: none !important;
+		    }
+		}
+
+		/* ===== ESTADO VISUAL DAS IMAGENS DOS EVENTOS ===== */
+
+		.evento-imagem {
+		    position: absolute;
+		    inset: 0;
+		    z-index: 0;
+
+		    background-size: cover;
+		    background-position: center;
+		    background-repeat: no-repeat;
+
+		    opacity: 0;
+		    transform: translateX(3%) scale(1.02);
+
+		    transition:
+		        opacity 0.9s ease-in-out,
+		        transform 1.1s ease-in-out,
+		        filter 0.9s ease-in-out;
+		}
+
+		/* Evento ativo ou em breve: cores normais */
+		.evento-imagem.imagem-colorida {
+		    filter: grayscale(0%) brightness(1) saturate(1);
+		}
+
+		/* Evento encerrado: tons de cinza */
+		.evento-imagem.imagem-encerrada {
+		    filter: grayscale(100%) brightness(0.72) contrast(0.95);
+		}
+		
+		/* ===== CORES DO STATUS ===== */
+
+		.evento-status {
+		    display: inline-block;
+		    padding: 8px 16px;
+		    margin-bottom: 20px;
+		    border-radius: 5px;
+		    font-size: 0.8rem;
+		    font-weight: bold;
+		    text-transform: uppercase;
+		    transition:
+		        background-color 0.4s ease,
+		        color 0.4s ease;
+		}
+
+		.evento-status.status-ativo {
+		    background: #c69a51;
+		    color: #24170e;
+		}
+
+		.evento-status.status-em-breve {
+		    background: #b88d4a;
+		    color: #24170e;
+		}
+
+		.evento-status.status-encerrado {
+		    background: #777777;
+		    color: #ffffff;
+		}
+		
+		
+		/* RODAPÉ ACADÊMICO */
+
+		.footer-projeto {
+		    color: #f4d29a;
+		    font-size: 0.95rem;
+		    font-weight: 600;
+		    margin-top: 15px;
+		}
+
+		.footer-aviso {
+		    color: #bba789;
+		    font-size: 0.85rem;
+		    font-style: italic;
+		}
+
+		
+		/* ===== BOTÃO DE LOGIN ===== */
+
+		nav .btn-login {
+		    display: inline-flex;
+		    align-items: center;
+		    justify-content: center;
+
+		    background: linear-gradient(
+		        135deg,
+		        #c58c2b,
+		        #e0b35a
+		    );
+
+		    color: #24160d;
+
+		    padding: 10px 22px;
+		    border: 1px solid #e0b35a;
+		    border-radius: 8px;
+
+		    font-family: 'Montserrat', sans-serif;
+		    font-size: 0.9rem;
+		    font-weight: 700;
+
+		    transition:
+		        background 0.3s ease,
+		        transform 0.3s ease,
+		        box-shadow 0.3s ease;
+		}
+
+		/* Efeito ao passar o mouse */
+
+		nav .btn-login:hover {
+		    background: #f0c675;
+		    color: #24160d;
+
+		    transform: translateY(-2px);
+
+		    box-shadow:
+		        0 5px 15px rgba(224, 179, 90, 0.25);
+		}
+
+		/* Acessibilidade por teclado */
+
+		nav .btn-login:focus-visible {
+		    outline: 3px solid #f4d29a;
+		    outline-offset: 4px;
+		}
+
+		/* Ajuste para celulares */
+
+		@media (max-width: 600px) {
+
+		    nav .btn-login {
+		        padding: 9px 18px;
+		        font-size: 0.85rem;
+		    }
+
+		}
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Brassaria Internacional</h1>
+                <span>Desde 1246 • 780 anos de tradição</span>
+            </div>
+
+			
+			<nav>
+			    <ul>
+			        <li><a href="#inicio">Início</a></li>
+			        <li><a href="#sobre">Sobre</a></li>
+			        <li><a href="#diferenciais">Diferenciais</a></li>
+			        <li><a href="#catalogo">Catálogo</a></li>
+			        <li><a href="#contato">Contato</a></li>
+
+			        <!-- Acesso administrativo -->
+			        <li>
+			            <a href="/login.html" class="btn-login">
+			                <span>Login</span>
+			            </a>
+			        </li>
+			    </ul>
+			</nav>
+
+        </div>
+    </header>
+
+	<!-- CARROSSEL DE EVENTOS -->
+	<section class="eventos-carrossel"
+	         aria-label="Eventos e comemorações">
+
+	    <div class="evento-banner" id="evento-banner">
+			
+			<!-- Camadas de fundo para transição suave -->
+
+			<div class="evento-imagem"
+			     id="evento-imagem-a"
+			     aria-hidden="true"></div>
+
+			<div class="evento-imagem"
+			     id="evento-imagem-b"
+			     aria-hidden="true"></div>
+
+	        <div class="container evento-conteudo">
+
+	            <span class="evento-status"
+	                  id="evento-status">
+	                Eventos especiais
+	            </span>
+
+	            <h2 id="evento-nome">
+	                Carregando eventos...
+	            </h2>
+
+	            <p id="evento-descricao"></p>
+
+	            <p class="evento-data"
+	               id="evento-data"></p>
+
+	            <a href="#catalogo" class="btn">
+	                Conhecer nossas bebidas
+	            </a>
+
+	        </div>
+
+	        <button class="evento-anterior"
+	                id="evento-anterior"
+	                type="button"
+	                aria-label="Evento anterior">
+	            &#10094;
+	        </button>
+
+	        <button class="evento-proximo"
+	                id="evento-proximo"
+	                type="button"
+	                aria-label="Próximo evento">
+	            &#10095;
+	        </button>
+
+	    </div>
+
+	    <div class="evento-indicadores"
+	         id="evento-indicadores">
+	    </div>
+
+	</section>
+
+	
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h2>Tradição, sabor e excelência em cada gole</h2>
+            <p>
+                Há 780 anos, a Brassaria Internacional preserva a arte da fermentação
+                e da produção artesanal, oferecendo cervejas e bebidas refinadas
+                para quem valoriza qualidade e história.
+            </p>
+            <a href="#catalogo" class="btn">Explorar Catálogo</a>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Nossa História</h2>
+            <p class="section-subtitle">
+                Uma tradição iniciada em 1246, agora celebrando 780 anos de excelência.
+            </p>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Uma brassaria com identidade própria</h3>
+                    <p>
+                        A Brassaria Internacional nasceu da paixão pela fermentação
+                        artesanal, unindo tradição, refinamento e autenticidade.
+                    </p>
+                    <p>
+                        Nossos produtos são fabricados pela própria loja, valorizando
+                        ingredientes selecionados, técnicas clássicas e um padrão
+                        de qualidade digno de uma marca histórica.
+                    </p>
+                    <p>
+                        Mais do que vender bebidas, oferecemos uma experiência que
+                        conecta sabor, cultura e herança.
+                    </p>
+                </div>
+
+                <div class="about-image">
+                    <img src="imagens/sobre-brassaria.jpg" alt="Interior da Brassaria Internacional">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="diferenciais">
+        <div class="container">
+            <h2 class="section-title">Nossos Diferenciais</h2>
+            <p class="section-subtitle">
+                Qualidade e tradição transformadas em uma experiência marcante.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Produção Própria</h4>
+                    <p>
+                        Fabricamos nossas próprias bebidas, garantindo identidade,
+                        exclusividade e controle de qualidade.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>780 Anos de História</h4>
+                    <p>
+                        Uma marca inspirada em séculos de tradição, preservando
+                        o espírito clássico das grandes brassarias.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Receitas Fermentadas</h4>
+                    <p>
+                        Cervejas e bebidas fermentadas desenvolvidas com atenção
+                        aos aromas, sabores e processos artesanais.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Experiência Premium</h4>
+                    <p>
+                        Visual sofisticado, apresentação refinada e bebidas pensadas
+                        para agradar apreciadores exigentes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalog" id="catalogo">
+        <div class="container">
+            <h2 class="section-title">Catálogo de Bebidas</h2>
+            <p class="section-subtitle">
+                Conheça nossas bebidas disponíveis no momento.
+            </p>
+
+            <div id="produtos" class="products-grid">
+                <!-- Produtos carregados pela API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h3>Descubra o sabor da tradição</h3>
+            <p>
+                Explore nosso catálogo e encontre bebidas produzidas com caráter,
+                autenticidade e excelência artesanal.
+            </p>
+            <a href="#catalogo" class="btn">Ver Bebidas</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+	
+	<!-- FOOTER -->
+	<footer id="contato">
+	    <div class="container">
+
+	        <p><strong>Brassaria Internacional</strong></p>
+
+	        <p class="footer-projeto">
+	            Projeto Acadêmico de Desenvolvimento Web
+	            utilizando Java, Spring Boot e MySQL.
+	        </p>
+
+	        <p class="footer-aviso">
+	            Site fictício desenvolvido para fins educacionais.
+	            Nenhuma venda real é realizada.
+	        </p>
+
+	        <p>
+	            © 2026 Brassaria Internacional.
+	            Todos os direitos reservados.
+	        </p>
+
+	    </div>
+	</footer>
+
+    <script>
+		
+		const conteudoEvento =
+		    document.querySelector(".evento-conteudo");
+
+		let animandoEvento = false;
+		
+		/* ===== IMAGENS ORIGINAIS DAS BEBIDAS ===== */
+
+		function obterImagemProduto(produto) {
+
+		    // Normaliza nomes e remove acentos
+		    const normalizar = texto =>
+		        String(texto || "")
+		            .normalize("NFD")
+		            .replace(/[\u0300-\u036f]/g, "")
+		            .toLowerCase()
+		            .trim();
+
+		    const nome = normalizar(produto.nome);
+		    const categoria = normalizar(produto.categoria);
+
+		    // Relaciona as bebidas às fotos originais
+		    const imagensOriginais = {
+
+		        "brassaria imperial":
+		            "/imagens/lager.jpg",
+
+		        "brassaria medieval":
+		            "/imagens/ale.jpg",
+
+		        "brassaria rubra":
+		            "/imagens/hidromel.jpg",
+
+		        "rum":
+		            "/imagens/rum.jpg",
+
+		        "vinho":
+		            "/imagens/vinho.jpg",
+
+		        "whisky":
+		            "/imagens/whisky.jpg",
+
+		        "vodka aromatizada":
+		            "/imagens/vodka-aromatizada.jpg",
+
+		        "campari tonico":
+		            "/imagens/campari-tonico.jpg"
+		    };
+
+		    // Primeiro procura pelo nome exato
+		    if (imagensOriginais[nome]) {
+		        return imagensOriginais[nome];
+		    }
+
+		    // Compatibilidade com categorias antigas
+		    if (categoria.includes("lager"))
+		        return "/imagens/lager.jpg";
+
+		    if (categoria.includes("ale"))
+		        return "/imagens/ale.jpg";
+
+		    if (categoria.includes("hidromel"))
+		        return "/imagens/hidromel.jpg";
+
+		    // Produto desconhecido: imagem padrão
+		    return "/imagens/produto-padrao.jpg";
+		}
+
+		/* ===== IMAGEM DO CARD COM FALLBACK ===== */
+
+		const versaoFotosCatalogo = Date.now();
+
+		function aplicarImagemNoCard(img, produto) {
+
+		    const id = Number(produto.id ?? produto.cod);
+
+		    const imagemOriginal =
+		        obterImagemProduto(produto);
+
+		    const imagemPadrao =
+		        "/imagens/produto-padrao.jpg";
+
+		    // Organiza as opções por prioridade
+		    const opcoes = [];
+
+		    // Prioridade 1: upload do administrador
+		    if (Number.isSafeInteger(id) && id > 0) {
+		        opcoes.push(
+		            `/uploads/produtos/produto-${id}.png?v=${versaoFotosCatalogo}`
+		        );
+		    }
+
+		    // Prioridade 2: fotografia original
+		    opcoes.push(imagemOriginal);
+
+		    // Prioridade 3: silhueta padrão
+		    opcoes.push(imagemPadrao);
+
+		    // Remove caminhos repetidos
+		    const imagens = [...new Set(opcoes)];
+
+		    let tentativa = 0;
+
+		    img.onerror = function() {
+
+		        tentativa++;
+
+		        if (tentativa < imagens.length) {
+		            this.src = imagens[tentativa];
+		        } else {
+		            this.onerror = null;
+		        }
+		    };
+
+		    // Começa pela imagem de maior prioridade
+		    img.src = imagens[0];
+		}
+		
+        async function carregarProdutos() {
+            const area = document.getElementById("produtos");
+
+            try {
+                const resposta = await fetch("/api/produtos");
+
+                if (!resposta.ok) {
+                    throw new Error("Falha ao consultar produtos.");
+                }
+
+                const produtos = await resposta.json();
+                area.innerHTML = "";
+
+                if (produtos.length === 0) {
+                    area.innerHTML = "<p>Nenhum produto cadastrado no momento.</p>";
+                    return;
+                }
+
+                produtos.forEach(produto => {
+                    const card = document.createElement("div");
+                    card.className = "product-card";
+					
+					const imagem = obterImagemProduto(produto);
+
+                    card.innerHTML = `
+                        <img src="${imagem}" alt="${produto.nome}" class="product-image">
+                        <div class="product-info">
+                            <h3>${produto.nome}</h3>
+                            <p class="product-category">${produto.categoria}</p>
+                            <p class="product-price">
+                                ${Number(produto.preco).toLocaleString("pt-BR", {
+                                    style: "currency",
+                                    currency: "BRL"
+                                })}
+                            </p>
+                            <p class="product-stock">Estoque disponível: ${produto.estoque}</p>
+							<a href="/produtos.html?id=${produto.id}"
+							   class="product-button">
+							    Ver detalhes
+							</a>
+                        </div>
+                    `;
+
+					const fotoProduto =
+					    card.querySelector(".product-image")
+					    || card.querySelector("img");
+
+					if (fotoProduto) {
+					    aplicarImagemNoCard(fotoProduto, produto);
+					}
+					
+					const desconto = Number(
+					    produto.descontoPercentual ?? 0
+					);
+
+					const formatarPreco = valor =>
+					    Number(valor).toLocaleString("pt-BR", {
+					        style: "currency",
+					        currency: "BRL"
+					    });
+
+					const elementoPreco =
+					    card.querySelector(".product-price");
+
+					if (desconto > 0) {
+
+					    const precoAntigo = document.createElement("s");
+					    precoAntigo.className = "preco-antigo";
+					    precoAntigo.textContent =
+					        formatarPreco(produto.preco);
+
+					    const precoNovo = document.createElement("strong");
+					    precoNovo.textContent =
+					        formatarPreco(produto.precoFinal);
+
+					    elementoPreco.replaceChildren(
+					        precoAntigo,
+					        document.createElement("br"),
+					        precoNovo
+					    );
+
+					    const etiqueta = document.createElement("p");
+					    etiqueta.className = "promocao-selo";
+
+					    etiqueta.textContent =
+					        `${desconto}% OFF - ${produto.promocao}`;
+
+					    const informacoes =
+					        card.querySelector(".product-info");
+
+					    const estoque =
+					        card.querySelector(".product-stock");
+
+					    informacoes.insertBefore(etiqueta, estoque);
+
+					} else {
+
+					    elementoPreco.textContent =
+					        formatarPreco(produto.preco);
+					}
+				
+                    area.appendChild(card);
+                });
+
+            } catch (erro) {
+                area.innerHTML = "<p>Não foi possível carregar os produtos.</p>";
+                console.error(erro);
+            }
+        }
+
+        carregarProdutos();
+		
+		/* ===== CARROSSEL DE EVENTOS ===== */
+
+		let eventos = [];
+		let indiceEvento = 0;
+
+		const banner =
+		    document.getElementById("evento-banner");
+			
+			/* IMAGENS DOS EVENTOS */
+
+			const imagensEventos = {
+			    1: "/imagens/eventos/halloween.png",
+			    2: "/imagens/eventos/aniversario.png",
+			    3: "/imagens/eventos/natal.png",
+			    4: "/imagens/eventos/ano-novo.png"
+			};
+
+			
+			/* ===== TRANSIÇÃO DAS IMAGENS ===== */
+
+			const camadasImagem = [
+			    document.getElementById("evento-imagem-a"),
+			    document.getElementById("evento-imagem-b")
+			];
+
+			let camadaAtiva = 0;
+			let primeiraImagem = true;
+
+			
+			async function atualizarImagemEvento(evento) {
+
+			    const requisicao = ++solicitacaoImagem;
+
+			    const imagem = await obterImagemEvento(evento);
+
+			    if (requisicao !== solicitacaoImagem) {
+			        return;
+			    }
+
+			    // Primeira imagem
+			    if (primeiraImagem) {
+
+			        camadasImagem[0].style.backgroundImage =
+			            `url("${imagem}")`;
+
+			        aplicarEstadoVisualImagem(
+			            camadasImagem[0],
+			            evento.situacao
+			        );
+
+			        camadasImagem[0].classList.add("ativa");
+
+			        primeiraImagem = false;
+			        return;
+			    }
+
+			    const camadaAnterior =
+			        camadasImagem[camadaAtiva];
+
+			    const proximoIndice = 1 - camadaAtiva;
+
+			    const proximaCamada =
+			        camadasImagem[proximoIndice];
+
+			    // Limpa classes antigas
+			    proximaCamada.classList.remove(
+			        "ativa",
+			        "saindo"
+			    );
+
+			    proximaCamada.style.backgroundImage =
+			        `url("${imagem}")`;
+
+			    aplicarEstadoVisualImagem(
+			        proximaCamada,
+			        evento.situacao
+			    );
+
+			    // Força o navegador a reconhecer o estado inicial
+			    void proximaCamada.offsetWidth;
+
+			    // Inicia a transição
+			    camadaAnterior.classList.remove("ativa");
+			    camadaAnterior.classList.add("saindo");
+
+			    proximaCamada.classList.add("ativa");
+
+			    // Limpeza opcional depois da animação
+			    setTimeout(() => {
+			        camadaAnterior.classList.remove("saindo");
+			    }, 1100);
+
+			    camadaAtiva = proximoIndice;
+			}
+
+		function formatarDataEvento(data) {
+		    const [ano, mes, dia] = data.split("-");
+		    return `${dia}/${mes}/${ano}`;
+		}
+
+		function exibirEvento(indice, direcao = "proximo") {
+
+		    if (eventos.length === 0 || animandoEvento) return;
+
+		    animandoEvento = true;
+
+		    const novoIndice =
+		        (indice + eventos.length) % eventos.length;
+
+		    const classeSaida =
+		        direcao === "anterior"
+		            ? "animando-saida-direita"
+		            : "animando-saida-esquerda";
+
+		    const classeEntrada =
+		        direcao === "anterior"
+		            ? "animando-entrada-esquerda"
+		            : "animando-entrada-direita";
+
+		    conteudoEvento.classList.remove(
+		        "animando-saida-esquerda",
+		        "animando-entrada-direita",
+		        "animando-saida-direita",
+		        "animando-entrada-esquerda"
+		    );
+
+		    conteudoEvento.classList.add(classeSaida);
+
+		    setTimeout(() => {
+		        indiceEvento = novoIndice;
+
+		        const evento = eventos[indiceEvento];
+
+		        preencherEvento(evento);
+		        atualizarIndicadores();
+
+		        conteudoEvento.classList.remove(classeSaida);
+		        conteudoEvento.classList.add(classeEntrada);
+
+		        setTimeout(() => {
+		            conteudoEvento.classList.remove(classeEntrada);
+		            animandoEvento = false;
+		        }, 450);
+
+		    }, 450);
+		}
+		
+		
+		function preencherEvento(evento) {
+
+		    document.getElementById("evento-nome")
+		        .textContent = evento.nome;
+
+		    document.getElementById("evento-descricao")
+		        .textContent = evento.descricao;
+
+		    document.getElementById("evento-data")
+		        .textContent =
+		            formatarDataEvento(evento.dataInicio) +
+		            " até " +
+		            formatarDataEvento(evento.dataTermino);
+
+		    const situacoes = {
+		        ATIVO: "Evento ativo",
+		        EM_BREVE: "Em breve",
+		        ENCERRADO: "Evento encerrado"
+		    };
+
+		    document.getElementById("evento-status")
+		        .textContent =
+		            situacoes[evento.situacao] || "Evento";
+
+			atualizarEstiloStatus(evento.situacao);
+		    // Atualiza o fundo conforme o evento
+		    atualizarImagemEvento(evento);
+		}
+
+
+		function atualizarIndicadores() {
+
+		    const area =
+		        document.getElementById("evento-indicadores");
+
+		    area.replaceChildren();
+
+		    eventos.forEach((evento, indice) => {
+
+		        const ponto = document.createElement("button");
+
+		        ponto.type = "button";
+		        ponto.className = "evento-ponto";
+
+		        ponto.setAttribute(
+		            "aria-label",
+		            "Mostrar evento: " + evento.nome
+		        );
+
+		        ponto.setAttribute(
+		            "aria-pressed",
+		            String(indice === indiceEvento)
+		        );
+
+		        if (indice === indiceEvento) {
+		            ponto.classList.add("ativo");
+		        }
+
+		        ponto.addEventListener("click", () => {
+		            exibirEvento(indice);
+		        });
+
+		        area.appendChild(ponto);
+		    });
+		}
+
+		function avancarEvento() {
+		    exibirEvento(indiceEvento + 1, "proximo");
+		}
+
+		function voltarEvento() {
+		    exibirEvento(indiceEvento - 1, "anterior");
+		}
+
+		document.getElementById("evento-proximo")
+		    .addEventListener("click", avancarEvento);
+
+		document.getElementById("evento-anterior")
+		    .addEventListener("click", voltarEvento);
+
+		async function carregarEventos() {
+
+		    try {
+		        const resposta = await fetch("/api/eventos");
+
+		        if (!resposta.ok) {
+		            throw new Error("Falha ao consultar eventos");
+		        }
+
+		        eventos = await resposta.json();
+
+		        if (eventos.length === 0) {
+		            document.getElementById("evento-nome")
+		                .textContent =
+		                    "Nenhum evento disponível.";
+		            return;
+		        }
+
+				indiceEvento = 0;
+				preencherEvento(eventos[0]);
+				atualizarIndicadores();
+
+		    } catch (erro) {
+		        console.error(erro);
+
+		        document.getElementById("evento-nome")
+		            .textContent =
+		                "Não foi possível carregar os eventos.";
+		    }
+		}
+
+		// Inicia o carregamento
+		carregarEventos();
+		
+		function aplicarEstadoVisualImagem(camada, situacao) {
+		    camada.classList.remove(
+		        "imagem-colorida",
+		        "imagem-encerrada"
+		    );
+
+		    if (situacao === "ENCERRADO") {
+		        camada.classList.add("imagem-encerrada");
+		    } else {
+		        camada.classList.add("imagem-colorida");
+		    }
+		}
+		
+		function atualizarEstiloStatus(situacao) {
+		    const status =
+		        document.getElementById("evento-status");
+
+		    status.classList.remove(
+		        "status-ativo",
+		        "status-em-breve",
+		        "status-encerrado"
+		    );
+
+		    if (situacao === "ATIVO") {
+		        status.classList.add("status-ativo");
+
+		    } else if (situacao === "EM_BREVE") {
+		        status.classList.add("status-em-breve");
+
+		    } else {
+		        status.classList.add("status-encerrado");
+		    }
+		}
+		
+		
+		/* IMAGENS PERSONALIZADAS DOS EVENTOS */
+
+		const versaoUploadEvento = Date.now();
+		let solicitacaoImagem = 0;
+
+		function imagemExiste(url) {
+
+		    return new Promise(resolve => {
+
+		        const teste = new Image();
+
+		        teste.onload = () => resolve(true);
+		        teste.onerror = () => resolve(false);
+
+		        teste.src = url;
+		    });
+		}
+
+		async function obterImagemEvento(evento) {
+
+		    const id = Number(evento.id);
+
+		    if (Number.isSafeInteger(id) && id > 0) {
+
+		        const imagemUpload =
+		            `/uploads/eventos/evento-${id}.png?v=${versaoUploadEvento}`;
+
+		        if (await imagemExiste(imagemUpload)) {
+		            return imagemUpload;
+		        }
+		    }
+
+		    // Fotografias dos eventos tradicionais
+		    return imagensEventos[evento.id]
+		        || "/imagens/hero-brassaria.jpg";
+		}
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Brassaria Internacional</title>
+    <style>
+        body {
+            background: #221a14;
+            color: #f7e6c5;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        article {
+            background: #3b2b20;
+            border: 1px solid #b99250;
+            border-radius: 12px;
+            margin: 15px auto;
+            padding: 20px;
+            max-width: 450px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Brassaria Internacional</h1>
+    <p>Desde 1246 — 780 anos de tradição</p>
+
+    <h2>Nossas Bebidas</h2>
+    <section id="produtos">Carregando produtos...</section>
+
+    <script>
+        async function carregarProdutos() {
+            const area = document.getElementById("produtos");
+
+            try {
+                const resposta = await fetch("/api/produtos");
+
+                if (!resposta.ok) {
+                    throw new Error("Falha ao consultar produtos");
+                }
+
+                const produtos = await resposta.json();
+                area.replaceChildren();
+
+                if (produtos.length === 0) {
+                    area.textContent = "Nenhum produto cadastrado.";
+                    return;
+                }
+
+                produtos.forEach(produto => {
+                    const card = document.createElement("article");
+                    const titulo = document.createElement("h3");
+                    const categoria = document.createElement("p");
+                    const preco = document.createElement("p");
+
+                    titulo.textContent = produto.nome;
+                    categoria.textContent = produto.categoria;
+
+                    preco.textContent = Number(
+                        produto.preco
+                    ).toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    });
+
+                    card.append(titulo, categoria, preco);
+                    area.appendChild(card);
+                });
+
+            } catch (erro) {
+                area.textContent =
+                    "Não foi possível carregar os produtos.";
+                console.error(erro);
+            }
+        }
+
+        carregarProdutos();
+    </script>
+
+</body>
+</html>
